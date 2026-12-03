@@ -959,7 +959,28 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   width: min(100cqw, 100cqh);
   height: min(100cqw, 100cqh);
 }
+/* Eraser / undo / redo while tracing, where the speed slider is in the sandbox. */
+.trace-tools {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+.icon-btn.trace-tool {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 22px;
+}
+.icon-btn.trace-tool.selected {
+  border-color: var(--text-bright);
+  box-shadow: 0 0 8px var(--accent-sig);
+}
 .canvas.tracing {
   cursor: crosshair;
   touch-action: none;
 }
+/* The eraser draws its own outline instead of a cursor. */
+.canvas.tracing.erasing { cursor: none; }
